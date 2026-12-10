@@ -2,7 +2,6 @@ import java.util.*;
 
 class Solution {
     public int[] solution(int[] progresses, int[] speeds) {
-        int[] answer = {};
         Queue<Integer> deploys = new LinkedList<>();
         for (int i = 0; i < progresses.length; i++) {
             int days = (int) Math.ceil((double) (100 - progresses[i]) / speeds[i]);
