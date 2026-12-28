@@ -1,24 +1,23 @@
 class Solution {
     public int solution(int[] numbers, int target) {
-        int positive = countSenarios(numbers, target, 0, 1, 0);
-        int negative = countSenarios(numbers, target, 0, -1, 0);
-        return positive + negative;
+        return countScenarios(numbers, target, 0, 0);
     }
     
-    private int countSenarios(int[] numbers, int target, int index, int sign, int sum) {
-        sum += numbers[index] * sign;
+    private int countScenarios(int[] numbers, int target, int index, int sum) {
+        int p = sum + numbers[index] * 1;
+        int n = sum + numbers[index] * -1;
         
         index++;
         
         if (index == numbers.length) {
-            if (sum == target) {
-                return 1;
-            }
-            return 0;
+            int scenarios = 0;
+            if (p == target) scenarios++;
+            if (n == target) scenarios++;
+            return scenarios;
         }
         
-        int positive = countSenarios(numbers, target, index, 1, sum);
-        int negative = countSenarios(numbers, target, index, -1, sum);
+        int positive = countScenarios(numbers, target, index, p);
+        int negative = countScenarios(numbers, target, index, n);
         
         return positive + negative;
     }
