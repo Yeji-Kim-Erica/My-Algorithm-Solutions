@@ -1,26 +1,25 @@
 class Solution {
     public int solution(int[] numbers, int target) {
-        int[] answer = new int[1];
-        
-        countSenarios(numbers, target, 0, 1, 0, answer);
-        countSenarios(numbers, target, 0, -1, 0, answer);
-        
-        return answer[0];
+        int positive = countSenarios(numbers, target, 0, 1, 0);
+        int negative = countSenarios(numbers, target, 0, -1, 0);
+        return positive + negative;
     }
     
-    private void countSenarios(int[] numbers, int target, int index, int sign, int sum, int[] senarios) {
+    private int countSenarios(int[] numbers, int target, int index, int sign, int sum) {
         sum += numbers[index] * sign;
         
         index++;
         
         if (index == numbers.length) {
             if (sum == target) {
-                senarios[0] = senarios[0] + 1;
+                return 1;
             }
-            return;
+            return 0;
         }
         
-        countSenarios(numbers, target, index, 1, sum, senarios);
-        countSenarios(numbers, target, index, -1, sum, senarios);
+        int positive = countSenarios(numbers, target, index, 1, sum);
+        int negative = countSenarios(numbers, target, index, -1, sum);
+        
+        return positive + negative;
     }
 }
