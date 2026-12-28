@@ -13,7 +13,7 @@ class Solution {
             if (row * col - yellow == brown) {
                 answer[0] = row;
                 answer[1] = col;
-                return answer;
+                break;
             }
         }
         
