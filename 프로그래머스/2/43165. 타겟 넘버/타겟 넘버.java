@@ -4,20 +4,12 @@ class Solution {
     }
     
     private int countScenarios(int[] numbers, int target, int index, int sum) {
-        int p = sum + numbers[index] * 1;
-        int n = sum + numbers[index] * -1;
-        
-        index++;
-        
         if (index == numbers.length) {
-            int scenarios = 0;
-            if (p == target) scenarios++;
-            if (n == target) scenarios++;
-            return scenarios;
+            return sum == target ? 1 : 0;
         }
         
-        int positive = countScenarios(numbers, target, index, p);
-        int negative = countScenarios(numbers, target, index, n);
+        int positive = countScenarios(numbers, target, index + 1, sum + numbers[index]);
+        int negative = countScenarios(numbers, target, index + 1, sum - numbers[index]);
         
         return positive + negative;
     }
